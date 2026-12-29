@@ -87,17 +87,17 @@ NewHome is an independent extension with no affiliation to YouTube or Google.
 
 Upload the 5 screenshots in exact order `1 → 5`. All screenshots and promo tiles are **24-bit RGB PNG with no alpha channel**; the store icon is **128×128 RGBA PNG**.
 
-| Dashboard Slot               | Exact Local Path                                                                    | Verified Format & Size      |
-| ---------------------------- | ----------------------------------------------------------------------------------- | --------------------------- |
-| Store icon                   | `C:\Users\Player 1\Documents\Agent workspace\MyTube\public\icon\128.png`            | `128 × 128` PNG (RGBA)      |
-| Screenshot 1 (Home & Shield) | `C:\Users\Player 1\Documents\Agent workspace\MyTube\docs\assets\01-home-shield.png` | `1280 × 800` 24-bit RGB PNG |
-| Screenshot 2 (Recovery)      | `C:\Users\Player 1\Documents\Agent workspace\MyTube\docs\assets\02-recovery.png`    | `1280 × 800` 24-bit RGB PNG |
-| Screenshot 3 (Overview)      | `C:\Users\Player 1\Documents\Agent workspace\MyTube\docs\assets\03-popup.png`       | `1280 × 800` 24-bit RGB PNG |
-| Screenshot 4 (Removed)       | `C:\Users\Player 1\Documents\Agent workspace\MyTube\docs\assets\05-removed.png`     | `1280 × 800` 24-bit RGB PNG |
-| Screenshot 5 (Settings)      | `C:\Users\Player 1\Documents\Agent workspace\MyTube\docs\assets\04-options.png`     | `1280 × 800` 24-bit RGB PNG |
-| Small promo tile             | `C:\Users\Player 1\Documents\Agent workspace\MyTube\docs\assets\promo.png`          | `440 × 280` 24-bit RGB PNG  |
-| Marquee promo tile           | `C:\Users\Player 1\Documents\Agent workspace\MyTube\docs\assets\marquee.png`        | `1400 × 560` 24-bit RGB PNG |
-| Promo video                  | _(Leave blank — `docs\assets\demo.gif` is for the GitHub README only)_              | —                           |
+| Dashboard Slot               | Exact Local Path                                                       | Verified Format & Size      |
+| ---------------------------- | ---------------------------------------------------------------------- | --------------------------- |
+| Store icon                   | `public/icon/128.png`                                                  | `128 × 128` PNG (RGBA)      |
+| Screenshot 1 (Home & Shield) | `docs/assets/01-home-shield.png`                                       | `1280 × 800` 24-bit RGB PNG |
+| Screenshot 2 (Recovery)      | `docs/assets/02-recovery.png`                                          | `1280 × 800` 24-bit RGB PNG |
+| Screenshot 3 (Overview)      | `docs/assets/03-popup.png`                                             | `1280 × 800` 24-bit RGB PNG |
+| Screenshot 4 (Removed)       | `docs/assets/05-removed.png`                                           | `1280 × 800` 24-bit RGB PNG |
+| Screenshot 5 (Settings)      | `docs/assets/04-options.png`                                           | `1280 × 800` 24-bit RGB PNG |
+| Small promo tile             | `docs/assets/promo.png`                                                | `440 × 280` 24-bit RGB PNG  |
+| Marquee promo tile           | `docs/assets/marquee.png`                                              | `1400 × 560` 24-bit RGB PNG |
+| Promo video                  | _(Leave blank — `docs\assets\demo.gif` is for the GitHub README only)_ | —                           |
 
 ### Additional Fields
 
