@@ -10,7 +10,7 @@ Ready-to-paste submission sheet in exact **Chrome Web Store Developer Dashboard*
 | --------------------- | ------------------------------------------------------------------------------------------------------- |
 | GitHub repository     | `https://github.com/spicyfood2/newhome-for-youtube` (public, `main`)                                    |
 | Live Privacy Policy   | `https://spicyfood2.github.io/newhome-for-youtube/privacy.html` — **Verified `HTTP 200`** (signed-out)  |
-| Extension package     | `C:\Users\Player 1\Documents\Agent workspace\MyTube\.output\newhome-1.0.0-chrome.zip`                   |
+| Extension package     | `.output/newhome-1.0.0-chrome.zip`                                                                      |
 | Exact ZIP byte size   | `50,334` bytes (`15` files, `manifest.json` at ZIP root, `0` violations in `scripts/check-privacy.mjs`) |
 | Content bundle size   | `37,643` bytes (`37.64 kB`, limit `61,440` bytes / `60 KB`)                                             |
 | Exact ZIP SHA-256     | `729e5598455c65848ab1e46d8d25bbb87ae33abe057d5747255f56ae83b4a3f8`                                      |
@@ -28,7 +28,7 @@ Open **Developer Dashboard → Account** before uploading your first item:
 - **Contact email:** Enter your support email, click **Verify email**, and complete the verification link sent to your inbox.
 - **Email notifications:** Enable notifications for **item status updates, review results, and policy announcements**.
 - **EU Digital Services Act (DSA) — Trader vs. Non-Trader declaration:**
-  - `NewHome for YouTube` is a **free, independent open-source extension** with no paid tiers, no in-app purchases, no ads, and no commercial data sales. Select **Non-Trader** if you are publishing as an individual outside commercial/professional trade.
+  - `NewHome for YouTube` is a **free, independent extension** with no paid tiers, no in-app purchases, no ads, and no commercial data sales. Select **Non-Trader** if you are publishing as an individual outside commercial/professional trade.
   - Completing this declaration is required for distribution in the European Union. Selecting **Non-Trader** avoids publishing a public business address and phone number on the EU store page (Google displays a standard EU non-trader notice instead).
 
 ---
@@ -38,7 +38,7 @@ Open **Developer Dashboard → Account** before uploading your first item:
 Open **Items → + New Item**, then upload this exact ZIP archive:
 
 ```text
-C:\Users\Player 1\Documents\Agent workspace\MyTube\.output\newhome-1.0.0-chrome.zip
+.output/newhome-1.0.0-chrome.zip
 ```
 
 - **Size:** `50,334` bytes (`15` files, `manifest.json` at ZIP root)
