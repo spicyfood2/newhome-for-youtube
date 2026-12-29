@@ -1,0 +1,262 @@
+@import '../../theme.css';
+main {
+  max-width: 860px;
+  box-sizing: border-box;
+  margin: auto;
+  padding: clamp(18px, 3vw, 32px) 16px;
+}
+header,
+.row,
+.actions,
+#presets {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+header,
+.row {
+  justify-content: space-between;
+}
+header {
+  padding-bottom: 20px;
+}
+h1 {
+  font-size: clamp(21px, 4vw, 27px);
+}
+h1 span:last-child {
+  font-weight: 400;
+  color: var(--muted);
+}
+#status {
+  margin: 0;
+  max-width: 28rem;
+  font-size: 13px;
+}
+#status[data-error],
+#error {
+  color: var(--warning);
+}
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+section {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.4px;
+}
+h3 {
+  margin: 20px 0 12px;
+  font-size: 15px;
+}
+#mode,
+output {
+  background: var(--chip);
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+}
+#mode {
+  border-radius: 999px;
+}
+#profiles,
+.tuning {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+#profiles {
+  margin-top: 16px;
+}
+#profiles button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-align: left;
+  padding: 16px;
+  font-size: 16px;
+}
+#profiles button:hover {
+  background: var(--chip);
+}
+#profiles button::before {
+  content: '';
+  float: right;
+  margin-top: 3px;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+}
+#profiles button[aria-pressed='true'] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+  background: var(--paper);
+}
+#profiles [aria-pressed='true']::before {
+  background: var(--red);
+  box-shadow: inset 0 0 0 3px var(--paper);
+  border-color: var(--ink);
+}
+#profiles span {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+.tuning label,
+legend,
+.logging {
+  font-weight: 600;
+}
+.tuning .row {
+  gap: 4px;
+}
+input[type='range'] {
+  background: var(--paper);
+  width: 100%;
+  height: 26px;
+  display: block;
+  margin: 6px 0 0;
+}
+.scale {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+#guard {
+  margin-top: 12px;
+}
+section > fieldset,
+form,
+.actions {
+  margin-top: 14px;
+}
+#presets,
+form .row {
+  margin: 10px 0;
+}
+#presets label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 8px 14px;
+  flex: 1 0 auto;
+  background: var(--chip);
+  font-weight: 550;
+}
+#presets label:hover {
+  background: var(--hover);
+}
+#presets label:has(:checked),
+#apply {
+  background: var(--ink);
+  color: var(--paper);
+}
+#presets input {
+  margin: 0;
+  accent-color: var(--paper);
+}
+#presets label:has(:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+#presets input:focus-visible {
+  outline: none;
+}
+select,
+#amount {
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: var(--paper);
+  color: var(--ink);
+}
+#amount {
+  min-width: 4em;
+  width: 6em;
+  flex: 1;
+  cursor: text;
+}
+#amount[aria-invalid] {
+  border-color: var(--warning);
+}
+#deleteAll,
+#confirm {
+  background: var(--red);
+  color: white;
+}
+#deleteAll:hover,
+#confirm:hover {
+  background: #ac0000;
+}
+section[aria-labelledby='diagnostics-heading'] {
+  margin-top: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 18px 18px;
+}
+#diagnostics-heading,
+#log-status,
+#copy,
+#download,
+#clear {
+  font-family: Consolas, monospace;
+}
+#diagnostics-heading::before {
+  content: '>_';
+  margin-right: 10px;
+  color: var(--muted);
+  font-size: 16px;
+}
+.logging {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  cursor: pointer;
+}
+.logging input {
+  width: 18px;
+  height: 18px;
+}
+dialog {
+  background: var(--surface);
+  color: var(--ink);
+  padding: 22px;
+  max-width: min(24rem, 75vw);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+dialog .actions {
+  margin-top: 20px;
+  justify-content: flex-end;
+}
+@media (max-width: 720px) {
+  .tuning,
+  #profiles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  #profiles button {
+    padding: 10px 12px;
+  }
+  #profiles span {
+    margin-top: 3px;
+  }
+}

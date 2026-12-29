@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Privacy policy · NewHome for YouTube</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --paper: #fff;
+        --ink: #0f0f0f;
+        --accent: #065fd4;
+        --soft: #f2f2f2;
+        --line: rgba(0, 0, 0, 0.1);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #0f0f0f;
+          --ink: #f1f1f1;
+          --accent: #3ea6ff;
+          --soft: #212121;
+          --line: rgba(255, 255, 255, 0.1);
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          1.0625rem/1.65 'Roboto',
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          sans-serif;
+      }
+      main {
+        max-width: 44rem;
+        margin: auto;
+        padding: clamp(1rem, 5vw, 4rem) 1.3rem;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        justify-content: space-between;
+        color: var(--accent);
+        font-weight: 650;
+        flex-wrap: wrap;
+      }
+      header span {
+        font-size: 1.35rem;
+        letter-spacing: -0.04em;
+      }
+      h1,
+      h2 {
+        line-height: 1.16;
+        letter-spacing: -0.035em;
+      }
+      h1 {
+        font-size: clamp(2.2rem, 7vw, 3.4rem);
+        margin: 0.75em 0 0.45em;
+      }
+      h2 {
+        margin: 1.7em 0 0.65em;
+        font-size: 1.5rem;
+      }
+      .intro {
+        background: var(--soft);
+        padding: 1em 1.2em;
+        border-radius: 1rem;
+        font-weight: 550;
+      }
+      dt {
+        color: var(--accent);
+        font-weight: 700;
+        margin-top: 1em;
+      }
+      dd {
+        margin: 0;
+      }
+      code {
+        overflow-wrap: anywhere;
+        font-size: 0.94em;
+      }
+      a {
+        color: var(--accent);
+      }
+      footer {
+        margin-top: 2.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--line);
+        font-size: 0.92rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span>NewHome for YouTube</span><small>Version 1.0.0 · 29 December 2026</small>
+      </header>
+      <h1>Privacy policy</h1>
+      <p class="intro">
+        NewHome hides repeat videos on your desktop YouTube homepage. Your feed history and settings
+        stay in your local Chrome profile. Opening Removed in the popup loads thumbnails directly
+        from YouTube. NewHome sends no analytics, telemetry, titles or browsing-history records. We
+        never sell your data.
+      </p>
+      <h2>What NewHome can see</h2>
+      <p>
+        The only extension permission is <code>storage</code>. The only host access is
+        <code>https://www.youtube.com/*</code>. YouTube can switch pages without a full reload, so
+        NewHome listens for navigation across that host. It reads video cards and changes their
+        visibility only on the supported English homepage. The popup checks the active tab to show
+        whether NewHome is working there.
+      </p>
+      <p>
+        NewHome reads video IDs, titles, channel details and watched indicators from cards. It
+        checks visibility, time in view and actions such as clicking a video or restoring it. Tab
+        health stays in memory. NewHome saves a shortened title in
+        <code>chrome.storage.local</code> only for a hidden video. If the title is missing, NewHome
+        can fill it in when the card returns to Home. It reads the title from the card without
+        contacting a separate service.
+      </p>
+      <h2>Thumbnail requests</h2>
+      <p>
+        Only when you open <strong>Removed</strong> in the popup does NewHome request read-only
+        thumbnails directly from <code>i.ytimg.com</code>. YouTube receives the video ID in each
+        image address, your IP address and normal request metadata, which may include the extension
+        origin. Your IP address may indicate your approximate location. NewHome does not look up or
+        store your location. These requests can reveal which videos appear in your list. They carry
+        no cookies, credentials or referrer. NewHome never saves image addresses or thumbnail data
+        in extension storage. Chrome may cache images. If an image fails, you can still use Unhide.
+      </p>
+      <h2>What stays on this device</h2>
+      <p>
+        NewHome uses <code>chrome.storage.local</code> only. It has no account, cloud backup or
+        sync. People who share your browser profile may see the same history and settings.
+      </p>
+      <dl>
+        <dt>Passes and hides</dt>
+        <dd>
+          Up to 10,000 video records contain IDs, current and total pass counts, first and last
+          impression times, available channel identifiers and names, and a marker to count each hide
+          cycle only once. Up to 5,000 hidden IDs have a hide time and may have a title of at most
+          118 Unicode code points within 120 serialized UTF-8 bytes. Unhide, other exemptions, Reset
+          hidden videos, Delete all data and expiry cleanup remove these titles. Storage pressure
+          can remove them sooner. The default duration is two days. During cleanup, records outside
+          active hides can be removed after 30 days without an impression or sooner under storage
+          pressure.
+        </dd>
+        <dt>Exemptions</dt>
+        <dd>
+          Up to 20,000 video IDs carry a reason for keeping the card visible. Reasons include a
+          click, a watched marker, a successful Shield action or an Unhide action. These entries do
+          not expire with inactivity.
+        </dd>
+        <dt>Feed statistics</dt>
+        <dd>
+          The popup covers today and the previous six local calendar days. Storage keeps up to eight
+          daily records with impression, suppression, click, served and fresh counts. Each can
+          include up to 500 channels with identifiers, names, impressions, clicks and last
+          impression times. NewHome also saves the latest initial batch’s time and its served and
+          fresh counts.
+        </dd>
+        <dt>Duplicate protection</dt>
+        <dd>
+          Up to 32 page-load records keep a random load ID, timestamps, ordering and processing
+          information, and up to 200 seen and 200 clicked video IDs each. NewHome rejects expired
+          records after 24 hours without an update and removes them during cleanup.
+        </dd>
+        <dt>Preferences and maintenance</dt>
+        <dd>
+          NewHome saves the two on/off switches, pass threshold, dwell time, minimum number of
+          visible cards and hide duration. It also stores the installation time, data format
+          version, storage status and a counter that prevents old tabs from writing back deleted
+          history.
+        </dd>
+      </dl>
+      <h2>Optional diagnostics</h2>
+      <p>
+        Recording is off by default. Turn on <strong>Record events</strong> under Settings →
+        Diagnostics to troubleshoot Home, popup and storage problems. The local log holds up to 500
+        events or 128 KiB, whichever fills first. It can contain timestamps, event names, counts,
+        timings, status codes, page element types and random IDs that link related events. It
+        excludes titles, URLs, account details, cookies and Incognito activity. Times can reveal
+        patterns of use. New events replace older ones. Storage pressure can clear the log and stop
+        recording.
+      </p>
+      <p>
+        NewHome never uploads logs. Copy JSON log and Download .json create copies you control.
+        Review them before sharing. Turning off recording stops new entries. Use
+        <strong>Clear logs</strong> to erase saved events. Remove clipboard and file copies
+        separately.
+      </p>
+      <h2>Algorithm Shield and Incognito</h2>
+      <p>
+        Only when you activate Shield does NewHome ask Chrome to open an Incognito window at
+        <code>https://www.youtube.com/watch?v=&lt;id&gt;</code>. It uses only the selected video’s
+        validated ID, with no tracking parameters, automatic retry or regular-window fallback. On
+        success, NewHome records an exemption in the regular profile.
+      </p>
+      <p>
+        NewHome does nothing on Incognito pages, even with private access enabled. Chrome still
+        navigates to YouTube when you use Shield. YouTube receives that visit and can process it
+        under its own policies. Incognito does not make you anonymous. YouTube’s own network
+        activity is separate from the extension.
+      </p>
+      <h2>Your controls</h2>
+      <p>
+        Use the popup to pause NewHome or switch off Shield, then reload Home. Open
+        <strong>Removed</strong> to review current hides across your profile. Use
+        <strong>Show</strong> to review hidden cards on this page and <strong>Unhide</strong> to
+        exempt a video.
+      </p>
+      <dl>
+        <dt>Reset hidden videos</dt>
+        <dd>
+          In Settings, confirm this action to clear active hides and restart pass counts. It
+          preserves total impression history, exemptions, stats and preferences.
+        </dd>
+        <dt>Delete all data</dt>
+        <dd>
+          Confirm in Settings to clear video records, hides, exemptions, feed statistics, duplicate
+          protection records and diagnostics. Recording turns off. Other settings and maintenance
+          information remain. Reload open Home tabs after either action. New activity can build a
+          new history while NewHome is enabled.
+        </dd>
+      </dl>
+      <h2>Changes and contact</h2>
+      <p>
+        Uninstalling NewHome removes the local data Chrome keeps for the extension. If a future
+        release changes what data NewHome collects, uses or shares, we will update this policy and
+        give prominent notice before the change takes effect. For privacy questions or support, use
+        the publisher contact listed on the Chrome Web Store page or open an issue on
+        <a href="https://github.com/spicyfood2/newhome-for-youtube/issues">GitHub Issues</a>
+        (<a href="https://github.com/spicyfood2/newhome-for-youtube">project repository</a>).
+      </p>
+      <footer>
+        NewHome uses data only to provide and troubleshoot these homepage controls and local
+        statistics. We do not sell user data, transfer it for unrelated purposes or use it for
+        advertising, lending or credit decisions. NewHome’s use of information received from Google
+        APIs adheres to the Chrome Web Store User Data Policy, including the Limited Use
+        requirements.
+      </footer>
+    </main>
+  </body>
+</html>

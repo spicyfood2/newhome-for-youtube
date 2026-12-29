@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NewHome</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <header>
+        <h1><span aria-hidden="true" class="mark"></span>NewHome</h1>
+        <span id="status" role="status">Loading…</span>
+        <button id="settings" type="button" hidden>Settings</button>
+      </header>
+      <p id="notice" role="alert"></p>
+      <button id="retry" hidden>Try again</button>
+      <div id="views" role="group" aria-label="Popup view" hidden>
+        <button type="button" id="overview" aria-pressed="true" aria-controls="details">
+          Overview
+        </button>
+        <button type="button" id="removed" aria-pressed="false" aria-controls="recovery">
+          Removed (0)
+        </button>
+      </div>
+      <div id="recovery" hidden>
+        <p id="feedback" role="status"></p>
+        <button id="retry-list" hidden>Try again</button>
+        <ul id="videos" aria-label="Removed videos"></ul>
+        <div id="pages" hidden>
+          <button id="first" aria-label="First page">First</button>
+          <button id="previous">Previous</button>
+          <span id="range"></span>
+          <button id="next">Next</button>
+          <button id="last" aria-label="Last page">Last</button>
+        </div>
+      </div>
+      <div id="details" hidden>
+        <p id="full" hidden>
+          Storage Full — Hiding is paused. Try Reset hidden in Options. Delete all also removes
+          exemptions and statistics.<br /><button id="recover" type="button">Open Options</button>
+        </p>
+        <section aria-label="Controls">
+          <label>Enable NewHome<input id="enabled" type="checkbox" disabled /></label>
+          <label>Algorithm Shield<input id="shieldEnabled" type="checkbox" disabled /></label>
+          <p>Changes apply on the next homepage load.</p>
+        </section>
+        <section aria-labelledby="stats-heading">
+          <h2 id="stats-heading">Feed stats</h2>
+          <dl>
+            <div>
+              <dt>Hidden<br />7 days</dt>
+              <dd id="hidden"></dd>
+            </div>
+            <div>
+              <dt>Freshness<br />Latest load</dt>
+              <dd id="latest"></dd>
+            </div>
+            <div>
+              <dt>Freshness<br />7 days</dt>
+              <dd id="week"></dd>
+            </div>
+          </dl>
+        </section>
+        <section aria-labelledby="pushy">
+          <h2 id="pushy">Top 5 Pushy channels</h2>
+          <p>Most impressions without a click in 7 days</p>
+          <ol id="channels"></ol>
+          <p id="empty">No channels to show yet.</p>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="img-src 'self'" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NewHome Settings</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <header>
+        <h1><span class="mark" aria-hidden="true"></span>NewHome <span>Settings</span></h1>
+        <p id="status" role="status">Loading settings…</p>
+        <button id="retry" hidden>Refresh settings</button>
+      </header>
+      <fieldset id="controls" disabled hidden aria-label="NewHome settings">
+        <p id="full" role="alert" hidden>
+          Storage Full — Hiding is paused. Try Reset hidden first. If storage stays full, Delete all
+          permanently removes local history, exemptions and statistics. Refresh the homepage after
+          recovery.
+        </p>
+        <section aria-labelledby="removal">
+          <div class="row">
+            <h2 id="removal">Removal Aggressiveness</h2>
+            <span id="mode"></span>
+          </div>
+          <p id="help">
+            A pass counts when half a video card stays visible in the active tab for the full dwell
+            time. Each video counts once per homepage load and can be hidden on the next load.
+          </p>
+          <div id="profiles" role="group" aria-label="Aggressiveness presets"></div>
+          <h3>Manual Tuning</h3>
+          <div class="tuning">
+            <div>
+              <div class="row">
+                <label for="threshold">Hide after</label>
+                <output id="count" for="threshold"></output>
+              </div>
+              <input id="threshold" type="range" step="1" aria-describedby="help" />
+              <div class="scale" aria-hidden="true">
+                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+              </div>
+            </div>
+            <div>
+              <div class="row">
+                <label for="dwellMs">Dwell time</label>
+                <output id="time" for="dwellMs"></output>
+              </div>
+              <input id="dwellMs" type="range" step="1" aria-describedby="help" />
+              <div class="scale" aria-hidden="true"><span>1000 ms</span><span>2000 ms</span></div>
+            </div>
+            <div>
+              <div class="row">
+                <label for="visibleFloor">Visible floor</label>
+                <output id="floor" for="visibleFloor"></output>
+              </div>
+              <input id="visibleFloor" type="range" step="1" aria-describedby="guard" />
+              <div class="scale" aria-hidden="true">
+                <span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+              </div>
+            </div>
+          </div>
+          <p id="guard">
+            Below the visible floor, NewHome restores hidden cards if YouTube stops loading more
+            videos.
+          </p>
+        </section>
+        <section aria-labelledby="history">
+          <h2 id="history">Duration &amp; History</h2>
+          <fieldset>
+            <legend>Keep videos hidden for</legend>
+            <div id="presets">
+              <label><input type="radio" name="duration" id="custom" value="custom" />Custom</label>
+            </div>
+          </fieldset>
+          <form id="editor" hidden novalidate>
+            <label for="amount">Custom duration</label>
+            <div class="row">
+              <input
+                id="amount"
+                inputmode="decimal"
+                aria-describedby="bounds error"
+                autocomplete="off"
+              />
+              <select id="unit" aria-label="Duration unit">
+                <option value="hours">Hours</option>
+                <option value="days">Days</option>
+              </select>
+              <button id="apply" type="submit">Apply</button>
+            </div>
+            <p id="bounds">Choose from 1 hour to 90 days.</p>
+            <p id="error" role="alert"></p>
+          </form>
+          <p>Shorter durations also apply to videos already hidden.</p>
+        </section>
+        <section aria-labelledby="data">
+          <h2 id="data">Data Management</h2>
+          <p>
+            NewHome stores history and settings on this device. Resetting hidden videos also resets
+            pass counts. Deleting history keeps your settings and turns off logging.
+          </p>
+          <div class="actions">
+            <button id="resetHidden">Reset hidden videos</button>
+            <button id="deleteAll" class="danger">Delete all data</button>
+          </div>
+        </section>
+        <section aria-labelledby="diagnostics-heading">
+          <div class="row">
+            <h2 id="diagnostics-heading">Diagnostics</h2>
+            <label class="logging"><input type="checkbox" id="logging" />Record events</label>
+          </div>
+          <p>
+            Keep up to 500 recent events on this device for troubleshooting. No video titles or
+            account details are recorded. Nothing is uploaded.
+          </p>
+          <div class="actions">
+            <button id="copy">Copy JSON log</button>
+            <button id="download">Download .json</button>
+            <button id="clear" class="danger">Clear logs</button>
+          </div>
+          <p id="log-status" role="status"></p>
+        </section>
+      </fieldset>
+      <dialog id="dialog" aria-labelledby="title" aria-describedby="consequence">
+        <h2 id="title"></h2>
+        <p id="consequence"></p>
+        <div class="actions">
+          <button id="cancel" autofocus>Cancel</button><button id="confirm" class="danger"></button>
+        </div>
+      </dialog>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

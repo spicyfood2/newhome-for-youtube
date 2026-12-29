@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-GB" dark>
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <title>Delayed home</title>
+  <style>
+    ytd-rich-item-renderer {
+      display: block;
+      position: relative;
+      overflow: visible;
+      contain: none;
+      z-index: auto;
+      height: 360px;
+    }
+    body { margin: 0; }
+  </style>
+</head>
+<body>
+  <!-- Reconstructed from the signed-in report. The home browse may be absent
+       or hidden on entry. The cached channel, dimensions and delays are synthetic.
+       The test stamps the grid after document_idle and navigation finish. -->
+  <ytd-app>
+    <ytd-browse page-subtype="channels"><ytd-rich-grid-renderer></ytd-rich-grid-renderer></ytd-browse>
+  </ytd-app>
+  <template id="home">
+    <ytd-browse page-subtype="home">
+      <ytd-two-column-browse-results-renderer>
+        <ytd-rich-grid-renderer>
+          <div id="contents">
+            <!-- Reported totals 21 modern cards, 3 ignored entries, 1 direct boundary.
+                 Repeat the fictional card in the fixture helper. Ignored formats are illustrative. -->
+            <ytd-rich-item-renderer>
+              <yt-lockup-view-model>
+                <a class="ytLockupViewModelContentImage" href="/watch?v=vid00000001">
+                  <yt-thumbnail-view-model><badge-shape>9:30</badge-shape></yt-thumbnail-view-model>
+                </a>
+                <yt-lockup-metadata-view-model>
+                  <h3><a class="ytLockupMetadataViewModelTitle" href="/watch?v=vid00000001">Demo video 1</a></h3>
+                  <yt-content-metadata-view-model><a href="/@demo1">Demo channel 1</a></yt-content-metadata-view-model>
+                </yt-lockup-metadata-view-model>
+              </yt-lockup-view-model>
+            </ytd-rich-item-renderer>
+            <ytd-rich-section-renderer><ytd-rich-shelf-renderer is-shorts></ytd-rich-shelf-renderer></ytd-rich-section-renderer>
+            <ytd-rich-item-renderer><ytd-ad-slot-renderer></ytd-ad-slot-renderer></ytd-rich-item-renderer>
+            <ytd-rich-section-renderer><ytd-post-renderer></ytd-post-renderer></ytd-rich-section-renderer>
+            <ytd-continuation-item-renderer></ytd-continuation-item-renderer>
+          </div>
+        </ytd-rich-grid-renderer>
+      </ytd-two-column-browse-results-renderer>
+    </ytd-browse>
+  </template>
+</body>
+</html>

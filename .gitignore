@@ -1,0 +1,10 @@
+# Build & dependencies
+node_modules/
+.output/
+.output-e2e/
+.wxt/
+coverage/
+/test-results/
+/playwright-report/
+.ai-harness/
+

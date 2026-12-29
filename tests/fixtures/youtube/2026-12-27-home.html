@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>YouTube — Sanitized Homepage Fixture (2026-12-27)</title>
+  </head>
+  <body>
+    <!--
+      Sanitized desktop English YouTube structural fixture (2026-12-27).
+      Sanitization: zero user account info, zero avatars/remote URLs, zero scripts,
+      zero session JSON, zero tracking parameters.
+
+      Provenance summary:
+      - Signed-out live homepage (https://www.youtube.com/?hl=en&gl=US) yielded 0 rich items
+        and 1 ytd-rich-section-renderer containing ytd-feed-nudge-renderer (empty-history state).
+      - Items labeled [OBSERVED ...] mirror structural selectors observed live on English desktop
+        YouTube feeds on 2026-12-27 (/@YouTube/videos, /@YouTube/shorts, /@YouTube/posts,
+        /channel/UC4R8DWoMoI7CAwX8_LjQHig Live hub, and /watch sidebar lockups).
+      - Items labeled [SYNTHETIC FALLBACK] represent signed-in-only or unobserved homepage card
+        shapes retained for defensive selector coverage.
+    -->
+    <ytd-app>
+      <ytd-browse page-subtype="home">
+        <ytd-two-column-browse-results-renderer>
+          <ytd-rich-grid-renderer>
+            <div id="contents">
+              <!-- 1. [OBSERVED: /@YouTube/videos lockup + Live hub/posts /@handle anchor] Standard modern card with canonical @handle -->
+              <ytd-rich-item-renderer class="ytdRichItemRendererHost">
+                <yt-lockup-view-model>
+                  <a class="ytLockupViewModelContentImage" href="/watch?v=vid00000001">
+                    <yt-thumbnail-view-model>
+                      <yt-thumbnail-bottom-overlay-view-model>
+                        <yt-thumbnail-badge-view-model>
+                          <badge-shape>12:34</badge-shape>
+                        </yt-thumbnail-badge-view-model>
+                      </yt-thumbnail-bottom-overlay-view-model>
+                    </yt-thumbnail-view-model>
+                  </a>
+                  <yt-lockup-metadata-view-model>
+                    <h3 class="ytLockupMetadataViewModelHeadingReset">
+                      <a
+                        class="ytLockupMetadataViewModelTitle"
+                        href="/watch?v=vid00000001"
+                        aria-label="Sample Engineering Deep Dive"
+                      >
+                        Sample Engineering Deep Dive
+                      </a>
+                    </h3>
+                    <yt-content-metadata-view-model>
+                      <a href="/@samplehandle">Sample Handle Channel</a>
+                      <span>120K views · 2 days ago</span>
+                    </yt-content-metadata-view-model>
+                    <button-view-model><button aria-label="More actions">⋮</button></button-view-model>
+                  </yt-lockup-metadata-view-model>
+                </yt-lockup-view-model>
+              </ytd-rich-item-renderer>
+
+              <!-- 2. [OBSERVED: /@YouTube/videos lockup + Live hub/posts /channel/UC... anchor] Standard modern card with canonical /channel/UC... link -->
+              <ytd-rich-item-renderer class="ytdRichItemRendererHost">
+                <yt-lockup-view-model>
+                  <a class="ytLockupViewModelContentImage" href="/watch?v=vid00000002">
+                    <yt-thumbnail-view-model></yt-thumbnail-view-model>
+                  </a>
+                  <yt-lockup-metadata-view-model>
+                    <h3 class="ytLockupMetadataViewModelHeadingReset">
+                      <a class="ytLockupMetadataViewModelTitle" href="/watch?v=vid00000002">
+                        Understanding Browser Extensions
+                      </a>
+                    </h3>
+                    <yt-content-metadata-view-model>
+                      <a href="/channel/UC1234567890abcdefghijkl">UC Canonical Channel</a>
+                      <span>45K views · 1 day ago</span>
+                    </yt-content-metadata-view-model>
+                  </yt-lockup-metadata-view-model>
+                </yt-lockup-view-model>
+              </ytd-rich-item-renderer>
+
+              <!-- 3. [SYNTHETIC FALLBACK: watched progress overlay unobserved on signed-out profile] Card with watched progress bar (exempt:watched) -->
+              <ytd-rich-item-renderer class="ytdRichItemRendererHost">
+                <yt-lockup-view-model>
+                  <a class="ytLockupViewModelContentImage" href="/watch?v=vid00000003">
+                    <yt-thumbnail-view-model>
+                      <yt-thumbnail-overlay-progress-bar-view-model>
+                        <div class="ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment" style="width: 65%"></div>
+                      </yt-thumbnail-overlay-progress-bar-view-model>
+                    </yt-thumbnail-view-model>
+                  </a>
+                  <yt-lockup-metadata-view-model>
+                    <h3 class="ytLockupMetadataViewModelHeadingReset">
+                      <a class="ytLockupMetadataViewModelTitle" href="/watch?v=vid00000003">
+                        Already Watched Video
+                      </a>
+                    </h3>
+                    <yt-content-metadata-view-model>
+                      <a href="/@watchedchannel">Watched Channel</a>
+                    </yt-content-metadata-view-model>
+                  </yt-lockup-metadata-view-model>
+                </yt-lockup-view-model>
+              </ytd-rich-item-renderer>
+
+              <!-- 4. [OBSERVED: /watch sidebar yt-lockup-view-model plain-text channel span] Card without canonical channel link (unattributed ch=null) -->
+              <ytd-rich-item-renderer class="ytdRichItemRendererHost">
+                <yt-lockup-view-model>
+                  <a class="ytLockupViewModelContentImage" href="/watch?v=vid00000004">
+                    <yt-thumbnail-view-model></yt-thumbnail-view-model>
+                  </a>
+                  <yt-lockup-metadata-view-model>
+                    <h3 class="ytLockupMetadataViewModelHeadingReset">
+                      <a class="ytLockupMetadataViewModelTitle" href="/watch?v=vid00000004">
+                        Unattributed Channel Card
+                      </a>
+                    </h3>
+                    <yt-content-metadata-view-model>
+                      <span>Plain Text Channel Name</span>
+                    </yt-content-metadata-view-model>
+                  </yt-lockup-metadata-view-model>
+                </yt-lockup-view-model>
+              </ytd-rich-item-renderer>
+
+              <!-- 5. [SYNTHETIC FALLBACK: legacy ytd-rich-grid-media not observed on live grids (0 instances)] Legacy fallback card -->
+              <ytd-rich-item-renderer>
+                <ytd-rich-grid-media>
+                  <a id="thumbnail" href="/watch?v=vid00000005"></a>
+                  <a id="video-title-link" href="/watch?v=vid00000005">Legacy Grid Media Card</a>
+                  <ytd-channel-name><a href="/@legacyhandle">Legacy Handle</a></ytd-channel-name>
+                </ytd-rich-grid-media>
+              </ytd-rich-item-renderer>
+
+              <!-- 6. [SYNTHETIC FALLBACK: ad slots not served on empty signed-out /] Ignored: Ad / promoted slot -->
+              <ytd-rich-item-renderer>
+                <ytd-ad-slot-renderer>
+                  <ytd-in-feed-ad-layout-renderer>Sponsored Content</ytd-in-feed-ad-layout-renderer>
+                </ytd-ad-slot-renderer>
+              </ytd-rich-item-renderer>
+
+              <!-- 7. [OBSERVED: /watch sidebar list=RD... param; SYNTHETIC FALLBACK: yt-collection-thumbnail-view-model] Ignored: Mix / playlist card -->
+              <ytd-rich-item-renderer>
+                <yt-lockup-view-model>
+                  <a class="ytLockupViewModelContentImage" href="/watch?v=vid00000007&amp;list=RDvid00000007">
+                    <yt-collection-thumbnail-view-model></yt-collection-thumbnail-view-model>
+                  </a>
+                  <yt-lockup-metadata-view-model>
+                    <h3 class="ytLockupMetadataViewModelHeadingReset">
+                      <a class="ytLockupMetadataViewModelTitle" href="/watch?v=vid00000007&amp;list=RDvid00000007">
+                        Mix — Synthwave Radio
+                      </a>
+                    </h3>
+                  </yt-lockup-metadata-view-model>
+                </yt-lockup-view-model>
+              </ytd-rich-item-renderer>
+
+              <!-- 8. [OBSERVED: /watch sidebar & Live hub badge-shape.ytBadgeShapeThumbnailLive] Ignored: Live stream card -->
+              <ytd-rich-item-renderer>
+                <yt-lockup-view-model>
+                  <a class="ytLockupViewModelContentImage" href="/watch?v=vid00000008">
+                    <yt-thumbnail-view-model>
+                      <badge-shape class="ytBadgeShapeHost ytBadgeShapeThumbnailLive ytBadgeShapeThumbnailBadge" aria-label="LIVE">LIVE</badge-shape>
+                    </yt-thumbnail-view-model>
+                  </a>
+                  <yt-lockup-metadata-view-model>
+                    <h3 class="ytLockupMetadataViewModelHeadingReset">
+                      <a class="ytLockupMetadataViewModelTitle" href="/watch?v=vid00000008">
+                        24/7 Live Stream
+                      </a>
+                    </h3>
+                  </yt-lockup-metadata-view-model>
+                </yt-lockup-view-model>
+              </ytd-rich-item-renderer>
+
+              <!-- 9. [OBSERVED: /@YouTube/shorts rich item] Ignored: Shorts rich-grid card -->
+              <ytd-rich-item-renderer>
+                <ytm-shorts-lockup-view-model-v2>
+                  <ytm-shorts-lockup-view-model>
+                    <a href="/shorts/short000001">Sample Short Card</a>
+                  </ytm-shorts-lockup-view-model>
+                </ytm-shorts-lockup-view-model-v2>
+              </ytd-rich-item-renderer>
+
+              <!-- 10. [SYNTHETIC FALLBACK: homepage Shorts shelf wrapper] Ignored: Shorts shelf section -->
+              <ytd-rich-section-renderer>
+                <ytd-rich-shelf-renderer is-shorts="">
+                  <a href="/shorts/short000002">Sample Shelf Short</a>
+                </ytd-rich-shelf-renderer>
+              </ytd-rich-section-renderer>
+
+              <!-- 11. [OBSERVED: /@YouTube/posts ytd-post-renderer] Ignored: Community post -->
+              <ytd-rich-item-renderer>
+                <ytd-post-renderer>Community update text</ytd-post-renderer>
+              </ytd-rich-item-renderer>
+
+              <!-- [OBSERVED: /@YouTube/videos, /shorts, /posts after scroll] Continuation loader boundary -->
+              <ytd-continuation-item-renderer></ytd-continuation-item-renderer>
+            </div>
+          </ytd-rich-grid-renderer>
+        </ytd-two-column-browse-results-renderer>
+      </ytd-browse>
+    </ytd-app>
+  </body>
+</html>

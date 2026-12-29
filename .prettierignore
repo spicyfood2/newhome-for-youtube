@@ -1,0 +1,9 @@
+.output/
+.output-e2e/
+.wxt/
+node_modules/
+coverage/
+test-results/
+playwright-report/
+tests/fixtures/
+package-lock.json
