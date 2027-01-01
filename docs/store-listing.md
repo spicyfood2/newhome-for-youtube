@@ -12,7 +12,7 @@ Upload `.output/newhome-1.0.0-chrome.zip` as a Chrome extension. Confirm Manifes
 node scripts/check-privacy.mjs --zip .output/newhome-1.0.0-chrome.zip
 ```
 
-Expect zero violations, and verify the archive size and SHA-256 before upload. See [full release checks](../README.md#verify-a-release) for a fresh build. Keep the same extension ID when updating an existing installation so Chrome retains its local storage.
+Expect zero violations, and verify the archive size and SHA-256 before upload. See [full release checks](../README.md#verification) for a fresh build. Keep the same extension ID when updating an existing installation so Chrome retains its local storage.
 
 ## Store Listing
 
