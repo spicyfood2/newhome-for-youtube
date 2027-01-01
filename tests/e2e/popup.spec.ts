@@ -396,3 +396,29 @@ test('a restarted worker probes the existing Home load after replaceState and se
   await expect(page.locator('[data-newhome-ui=shield]')).toHaveCount(5);
   await expect(popup.locator('#shieldEnabled')).toBeChecked();
 });
+
+test('design token invariant and axe audits for degraded and empty removed states', async () => {
+  for (const rel of ['src/entrypoints/popup/style.css', 'src/entrypoints/options/style.css']) {
+    const css = fs.readFileSync(path.join(root, rel), 'utf8');
+    // Strip custom-property token declarations (`--name: ...;`) and verify zero ad-hoc hex colors remain.
+    const withoutTokenDefs = css.replace(/--[a-z0-9-]+\s*:[^;]+;/gi, '');
+    const adHocHex = withoutTokenDefs.match(/#[0-9a-f]{3,8}\b/gi) ?? [];
+    expect(adHocHex, `${rel} contains ad-hoc hex values outside token definitions`).toEqual([]);
+  }
+
+  await setup();
+  const bad = await load(broken);
+  await reopen(bad, 'Degraded');
+  await expect(popup.getByRole('alert')).toContainText('standing down');
+  for (const colorScheme of themes) {
+    await popup.emulateMedia({ colorScheme });
+    await audit(popup, 'Popup degraded ' + colorScheme);
+  }
+
+  await popup.locator('#removed').click();
+  await expect(popup.locator('#feedback')).toHaveText('No hidden videos.');
+  for (const colorScheme of themes) {
+    await popup.emulateMedia({ colorScheme });
+    await audit(popup, 'Popup empty removed ' + colorScheme);
+  }
+});

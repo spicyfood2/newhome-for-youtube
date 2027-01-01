@@ -114,6 +114,8 @@ export function mountPopup(
     pending = value;
     removed.busy(value);
     retry.disabled = value;
+    if (value) element('app').setAttribute('aria-busy', 'true');
+    else element('app').removeAttribute('aria-busy');
     for (const input of Object.values(controls))
       input.setAttribute('aria-disabled', String(value || input.disabled));
   }
