@@ -190,3 +190,160 @@ export function createEmptyDayStats(): DayStats {
     ch: {},
   };
 }
+
+const VALID_EXEMPT_CODES = new Set<string>(Object.values(EXEMPT_REASON_TO_CODE));
+const DATE_KEY_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+
+export function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+export function assertNever(value: never): never {
+  throw new Error(`Unhandled discriminated union member: ${String(value)}`);
+}
+
+function isNonNegativeInt(value: unknown): value is number {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
+}
+
+function isFiniteTimestamp(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0;
+}
+
+export function parseVideoRecord(raw: unknown): VideoRecord | null {
+  if (!isPlainObject(raw)) return null;
+  if (
+    !isNonNegativeInt(raw.c) ||
+    !isNonNegativeInt(raw.n) ||
+    !isFiniteTimestamp(raw.f) ||
+    !isFiniteTimestamp(raw.l)
+  ) {
+    return null;
+  }
+  if (raw.ch !== null && typeof raw.ch !== 'string') return null;
+  if (raw.chn !== null && typeof raw.chn !== 'string') return null;
+  if (raw.hc !== null && !isFiniteTimestamp(raw.hc)) return null;
+  if (raw.title !== undefined && typeof raw.title !== 'string') return null;
+  const record: VideoRecord = {
+    c: raw.c,
+    n: raw.n,
+    f: raw.f,
+    l: raw.l,
+    ch: raw.ch,
+    chn: raw.chn,
+    hc: raw.hc,
+  };
+  if (raw.title !== undefined) record.title = raw.title;
+  return record;
+}
+
+export function parseExemptIndex(raw: unknown): ExemptIndex {
+  if (!isPlainObject(raw)) return {};
+  const out: ExemptIndex = {};
+  for (const [id, code] of Object.entries(raw)) {
+    if (isValidVideoId(id) && typeof code === 'string' && VALID_EXEMPT_CODES.has(code)) {
+      out[id] = code as ExemptReasonCode;
+    }
+  }
+  return out;
+}
+
+export function parseHiddenIndex(raw: unknown): HiddenIndex {
+  if (!isPlainObject(raw)) return {};
+  const out: HiddenIndex = {};
+  for (const [id, ts] of Object.entries(raw)) {
+    if (isValidVideoId(id) && isFiniteTimestamp(ts)) {
+      out[id] = ts;
+    }
+  }
+  return out;
+}
+
+export function parseStatsLastLoad(raw: unknown): StatsLastLoad {
+  if (
+    !isPlainObject(raw) ||
+    !isFiniteTimestamp(raw.at) ||
+    !isNonNegativeInt(raw.served) ||
+    !isNonNegativeInt(raw.fresh)
+  ) {
+    return createDefaultLastLoad();
+  }
+  return { at: raw.at, served: raw.served, fresh: raw.fresh };
+}
+
+export function parseStatsDays(raw: unknown): StatsDays {
+  if (!isPlainObject(raw)) return {};
+  const out: StatsDays = {};
+  for (const [dayKey, dayRaw] of Object.entries(raw)) {
+    if (!DATE_KEY_REGEX.test(dayKey) || !isPlainObject(dayRaw)) continue;
+    if (
+      !isNonNegativeInt(dayRaw.imp) ||
+      !isNonNegativeInt(dayRaw.hides) ||
+      !isNonNegativeInt(dayRaw.clicks) ||
+      !isNonNegativeInt(dayRaw.served) ||
+      !isNonNegativeInt(dayRaw.fresh) ||
+      !isPlainObject(dayRaw.ch)
+    ) {
+      continue;
+    }
+    const ch: Record<string, ChannelDayStats> = {};
+    for (const [chKey, chRaw] of Object.entries(dayRaw.ch)) {
+      if (
+        !isPlainObject(chRaw) ||
+        typeof chRaw.n !== 'string' ||
+        !isNonNegativeInt(chRaw.imp) ||
+        !isNonNegativeInt(chRaw.clk) ||
+        !isFiniteTimestamp(chRaw.lastImp)
+      ) {
+        continue;
+      }
+      ch[chKey] = { n: chRaw.n, imp: chRaw.imp, clk: chRaw.clk, lastImp: chRaw.lastImp };
+    }
+    out[dayKey] = {
+      imp: dayRaw.imp,
+      hides: dayRaw.hides,
+      clicks: dayRaw.clicks,
+      served: dayRaw.served,
+      fresh: dayRaw.fresh,
+      ch,
+    };
+  }
+  return out;
+}
+
+export function parseReceiptsMap(raw: unknown): ReceiptsMap {
+  if (!isPlainObject(raw)) return {};
+  const out: ReceiptsMap = {};
+  for (const [loadId, entry] of Object.entries(raw)) {
+    if (!isPlainObject(entry)) continue;
+    if (
+      typeof entry.epoch !== 'number' ||
+      !Number.isSafeInteger(entry.epoch) ||
+      entry.epoch < 1 ||
+      typeof entry.lastSeq !== 'number' ||
+      !Number.isSafeInteger(entry.lastSeq) ||
+      entry.lastSeq < -1 ||
+      typeof entry.servedDone !== 'boolean' ||
+      !Array.isArray(entry.seen) ||
+      !entry.seen.every((v) => typeof v === 'string') ||
+      !Array.isArray(entry.clicked) ||
+      !entry.clicked.every((v) => typeof v === 'string') ||
+      !isFiniteTimestamp(entry.at)
+    ) {
+      continue;
+    }
+    const receipt: LoadReceipt = {
+      epoch: entry.epoch,
+      lastSeq: entry.lastSeq,
+      servedDone: entry.servedDone,
+      seen: [...entry.seen],
+      clicked: [...entry.clicked],
+      at: entry.at,
+    };
+    if (typeof entry.ord === 'number' && Number.isSafeInteger(entry.ord) && entry.ord >= 0) {
+      receipt.ord = entry.ord;
+    }
+    out[loadId] = receipt;
+  }
+  return out;
+}
