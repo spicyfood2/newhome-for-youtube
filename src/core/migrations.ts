@@ -1,5 +1,11 @@
 import type { Clock } from './clock';
-import { STORAGE_KEYS, createDefaultLastLoad, createDefaultMeta, type MetaRecord } from './model';
+import {
+  STORAGE_KEYS,
+  createDefaultLastLoad,
+  createDefaultMeta,
+  isPlainObject,
+  type MetaRecord,
+} from './model';
 import { SCHEMA_VERSION, clampSettings, type Settings } from './settings';
 
 export class UnsupportedSchemaVersionError extends Error {
@@ -17,10 +23,6 @@ export interface MigrationResult {
   updates: Record<string, unknown>;
   meta: MetaRecord;
   settings: Settings;
-}
-
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 function parseMeta(raw: unknown, nowMs: number): { meta: MetaRecord; changed: boolean } {

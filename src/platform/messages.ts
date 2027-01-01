@@ -1,5 +1,6 @@
 import {
   boundedTitle,
+  isPlainObject,
   isValidVideoId,
   normalizeChannelField,
   type ExemptReason,
@@ -240,10 +241,6 @@ export type ValidationResult =
   | { readonly ok: false; readonly error: string };
 
 const EXEMPT_REASONS = new Set<ExemptReason>(['click', 'shield', 'watched', 'unhide']);
-
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
 
 function isValidLoadId(value: unknown): value is string {
   return (

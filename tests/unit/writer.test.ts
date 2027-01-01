@@ -1675,3 +1675,63 @@ it('rehydrates tabHealth from live status after worker loss without sharing it a
   expect(await fresh.dispatch(read, 4, 'home')).toMatchObject({ tabHealth: paused });
   expect(await fresh.dispatch(read, 5, 'home')).toMatchObject({ tabHealth: null });
 });
+
+describe('runtime storage boundary validation', () => {
+  it('sanitizes malformed chrome.storage.local records instead of leaking corrupt types or NaN', async () => {
+    const storage = createMemoryStorageBackend({
+      initial: {
+        hiddenIndex: {
+          [VID_A]: start,
+          'bad-id': start,
+          [VID_B]: 'not-a-timestamp',
+          ccccccccccc: NaN,
+        },
+        exemptIndex: {
+          ddddddddddd: 'w',
+          [VID_A]: 'invalid-reason',
+          'bad-id': 'c',
+        },
+        [keyA]: { c: 3, n: 3, f: start, l: start, ch: '@ok', chn: 'Ok', hc: null, title: 'Valid' },
+        [keyB]: { c: 'corrupt', n: NaN, f: null, l: 'nope' },
+        'v:ccccccccccc': ['not-an-object'],
+        'stats:lastLoad': { at: 'bad', served: -5, fresh: NaN },
+        'stats:days': {
+          '2026-12-27': { imp: 'corrupt', hides: 2, clicks: 0, served: 4, fresh: 2, ch: 'bad' },
+          'not-a-date': { imp: 9, hides: 9, clicks: 0, served: 9, fresh: 9, ch: {} },
+        },
+        receipts: {
+          badReceipt: { epoch: 'wrong', lastSeq: 'bad', servedDone: 'yes', seen: 'nope' },
+        },
+      },
+    });
+    const writer = createStorageWriter({ storage, clock: createFakeClock(start) });
+
+    const statsReply = await writer.dispatch({ v: 1, type: 'getStats' });
+    expect(statsReply).toMatchObject({
+      ok: true,
+      type: 'getStats',
+      removedCount: 1,
+      stats: {
+        hidden7d: 0,
+        freshLatest: null,
+        fresh7d: null,
+        pushy: [],
+      },
+    });
+
+    const removedReply = await writer.dispatch({ v: 1, type: 'getRemoved', offset: 0 });
+    expect(removedReply).toMatchObject({
+      ok: true,
+      type: 'getRemoved',
+      total: 1,
+      rows: [{ videoId: VID_A, hiddenAt: start, title: 'Valid', channel: 'Ok' }],
+    });
+
+    const snapReply = await writer.dispatch({ v: 1, type: 'getLoadSnapshot', loadId: 'clean-1' });
+    expect(snapReply).toMatchObject({
+      ok: true,
+      type: 'getLoadSnapshot',
+      hiddenIds: [VID_A],
+    });
+  });
+});

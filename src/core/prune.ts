@@ -1,7 +1,11 @@
 import { toLocalDateKey } from './clock';
 import {
   STORAGE_KEYS,
+  isPlainObject,
   isVideoStorageKey,
+  parseHiddenIndex,
+  parseReceiptsMap,
+  parseStatsDays,
   type ChannelDayStats,
   type HiddenIndex,
   type LoadReceipt,
@@ -257,7 +261,8 @@ export function planEmergencyPrune(
 ) {
   const retry = { ...pending };
   const merged = { ...stored, ...pending };
-  const stats = { ...(merged[STORAGE_KEYS.statsDays] as StatsDays) };
+  const rawStats = merged[STORAGE_KEYS.statsDays];
+  const stats = isPlainObject(rawStats) ? { ...rawStats } : parseStatsDays(rawStats);
   const cutoff = new Date(now);
   cutoff.setDate(cutoff.getDate() - STATS_WINDOW_DAYS + 1);
   const firstDay = toLocalDateKey(cutoff.getTime());
@@ -266,10 +271,17 @@ export function planEmergencyPrune(
     delete stats[day];
     retry[STORAGE_KEYS.statsDays] = stats;
   }
-  const receipts = { ...(merged[STORAGE_KEYS.receipts] as ReceiptsMap) };
+  const rawReceipts = merged[STORAGE_KEYS.receipts];
+  const receipts = isPlainObject(rawReceipts) ? { ...rawReceipts } : parseReceiptsMap(rawReceipts);
   for (const id of Object.keys(receipts).sort()) {
-    const receipt = receipts[id]!;
-    if (receipt.epoch === epoch && now - receipt.at <= RECEIPT_TTL_MS) continue;
+    const receipt = receipts[id];
+    if (
+      isPlainObject(receipt) &&
+      receipt.epoch === epoch &&
+      typeof receipt.at === 'number' &&
+      now - receipt.at <= RECEIPT_TTL_MS
+    )
+      continue;
     delete receipts[id];
     retry[STORAGE_KEYS.receipts] = receipts;
   }
@@ -282,27 +294,29 @@ export function planEmergencyPrune(
   // Optional labels are disposable even when the cycle itself is protected.
   for (const [key, value] of Object.entries(merged)) {
     if (needed <= 0) break;
-    if (!isVideoStorageKey(key) || !(value as VideoRecord | null)?.title) continue;
-    const record = { ...(value as VideoRecord) };
+    if (!isVideoStorageKey(key) || !isPlainObject(value) || typeof value.title !== 'string')
+      continue;
+    const record = { ...value };
     delete record.title;
     retry[key] = record;
     needed -= estimateStorageBytes({ [key]: value }) - estimateStorageBytes({ [key]: record });
   }
   const protectedIds = {
-    ...(stored.hiddenIndex as HiddenIndex),
-    ...(pending.hiddenIndex as HiddenIndex),
+    ...parseHiddenIndex(stored.hiddenIndex),
+    ...parseHiddenIndex(pending.hiddenIndex),
   };
-  const candidates = Object.keys(stored).filter(
-    (key) =>
-      isVideoStorageKey(key) && stored[key] && !(key in pending) && !(key.slice(2) in protectedIds),
-  );
+  const candidates: Array<{ key: string; lastSeen: number }> = [];
+  for (const [key, value] of Object.entries(stored)) {
+    if (!isVideoStorageKey(key) || key in pending || key.slice(2) in protectedIds) continue;
+    if (!isPlainObject(value) || typeof value.l !== 'number' || !Number.isFinite(value.l)) continue;
+    candidates.push({ key, lastSeen: value.l });
+  }
   // Ordering by last impression also puts every idle record first.
   candidates.sort(
-    (a, b) =>
-      (stored[a] as VideoRecord).l - (stored[b] as VideoRecord).l || (a < b ? -1 : a > b ? 1 : 0),
+    (a, b) => a.lastSeen - b.lastSeen || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0),
   );
   const remove: string[] = [];
-  for (const key of candidates) {
+  for (const { key } of candidates) {
     if (needed <= 0) break;
     remove.push(key);
     needed -= estimateStorageBytes({ [key]: stored[key] });

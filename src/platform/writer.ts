@@ -4,9 +4,16 @@ import { createDiagnostics, type DiagnosticReply } from './diagnostics';
 import { addImpressions, canonicalChannel, projectStats, type FeedStats } from '../core/stats';
 import { planMigration } from '../core/migrations';
 import {
+  assertNever,
   boundedTitle,
   isValidVideoId,
   normalizeChannelField,
+  parseExemptIndex,
+  parseHiddenIndex,
+  parseReceiptsMap,
+  parseStatsDays,
+  parseStatsLastLoad,
+  parseVideoRecord,
   EXEMPT_REASON_TO_CODE,
   STORAGE_KEYS,
   createDefaultLastLoad,
@@ -62,8 +69,9 @@ import { isLocalQuotaError, type StorageBackend } from './store';
 function videoRecords(raw: Record<string, unknown>): Record<string, VideoRecord> {
   const videos: Record<string, VideoRecord> = {};
   for (const [key, value] of Object.entries(raw)) {
-    if (isVideoStorageKey(key) && value && typeof value === 'object')
-      videos[key.slice(2)] = value as VideoRecord;
+    if (!isVideoStorageKey(key)) continue;
+    const parsed = parseVideoRecord(value);
+    if (parsed) videos[key.slice(2)] = parsed;
   }
   return videos;
 }
@@ -71,8 +79,10 @@ function videoRecords(raw: Record<string, unknown>): Record<string, VideoRecord>
 function discardTitles(raw: Record<string, unknown>) {
   const changes: Record<string, VideoRecord> = {};
   for (const [key, value] of Object.entries(raw)) {
-    if (!isVideoStorageKey(key) || !(value as VideoRecord | null)?.title) continue;
-    const video = { ...(value as VideoRecord) };
+    if (!isVideoStorageKey(key)) continue;
+    const parsed = parseVideoRecord(value);
+    if (!parsed?.title) continue;
+    const video = { ...parsed };
     delete video.title;
     changes[key] = video;
   }
@@ -347,7 +357,7 @@ export function createStorageWriter(options: StorageWriterOptions): StorageWrite
     }
     const current = plan.migrated ? { ...existing, ...plan.updates } : existing;
     const settings = clampSettings(current[STORAGE_KEYS.settings]);
-    const hiddenIndex = (current[STORAGE_KEYS.hiddenIndex] as HiddenIndex) ?? {};
+    const hiddenIndex = parseHiddenIndex(current[STORAGE_KEYS.hiddenIndex]);
     await reconcileVideoCap(current, hiddenIndex, settings.hideDurationMs, clock.now());
     if (!full && shouldMarkStorageFull(await storage.getBytesInUse(null), softCapBytes)) {
       await diagnostics.reclaim();
@@ -367,9 +377,9 @@ export function createStorageWriter(options: StorageWriterOptions): StorageWrite
   const reconcilePendingCleanup = async (nowMs: number): Promise<void> => {
     if (!needsPostWriteReconcile) return;
     const all = await storage.get(null);
-    const meta = all[STORAGE_KEYS.meta] as MetaRecord;
+    const meta = effectiveMeta(all);
     const settings = clampSettings(all[STORAGE_KEYS.settings]);
-    const hiddenIndex = (all[STORAGE_KEYS.hiddenIndex] as HiddenIndex) ?? {};
+    const hiddenIndex = parseHiddenIndex(all[STORAGE_KEYS.hiddenIndex]);
     await reconcileVideoCap(all, hiddenIndex, settings.hideDurationMs, nowMs);
     await enforceSoftCap(meta, hiddenIndex, settings.hideDurationMs, nowMs);
     needsPostWriteReconcile = false;
@@ -417,11 +427,11 @@ export function createStorageWriter(options: StorageWriterOptions): StorageWrite
     return {
       meta: effectiveMeta(raw),
       settings: clampSettings(raw[STORAGE_KEYS.settings]),
-      exemptIndex: (raw[STORAGE_KEYS.exemptIndex] as ExemptIndex) ?? {},
-      hiddenIndex: (raw[STORAGE_KEYS.hiddenIndex] as HiddenIndex) ?? {},
-      statsDays: (raw[STORAGE_KEYS.statsDays] as StatsDays) ?? {},
-      lastLoad: (raw[STORAGE_KEYS.statsLastLoad] as StatsLastLoad) ?? createDefaultLastLoad(),
-      receipts: (raw[STORAGE_KEYS.receipts] as ReceiptsMap) ?? {},
+      exemptIndex: parseExemptIndex(raw[STORAGE_KEYS.exemptIndex]),
+      hiddenIndex: parseHiddenIndex(raw[STORAGE_KEYS.hiddenIndex]),
+      statsDays: parseStatsDays(raw[STORAGE_KEYS.statsDays]),
+      lastLoad: parseStatsLastLoad(raw[STORAGE_KEYS.statsLastLoad]),
+      receipts: parseReceiptsMap(raw[STORAGE_KEYS.receipts]),
     };
   };
 
@@ -489,10 +499,11 @@ export function createStorageWriter(options: StorageWriterOptions): StorageWrite
     const disposableEntries: Array<[string, VideoRecord]> = [];
 
     for (const [key, val] of Object.entries(all)) {
-      if (!isVideoStorageKey(key) || !val || typeof val !== 'object') continue;
+      if (!isVideoStorageKey(key)) continue;
       const videoId = key.slice(2);
       if (activeHidden[videoId] !== undefined) continue;
-      const rec = val as VideoRecord;
+      const rec = parseVideoRecord(val);
+      if (!rec) continue;
       if (nowMs - rec.l > IDLE_PRUNE_AGE_MS) {
         idleRemoveKeys.push(key);
       } else {
@@ -1197,6 +1208,9 @@ export function createStorageWriter(options: StorageWriterOptions): StorageWrite
         if (!options.openShield) return { ok: false, reason: 'failed' };
         return options.openShield(message.videoId);
       }
+
+      default:
+        return assertNever(message);
     }
   };
 

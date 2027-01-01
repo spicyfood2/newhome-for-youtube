@@ -1,11 +1,55 @@
 import { systemClock } from '../core/clock';
+import { assertNever } from '../core/model';
 import { authorizeSender, type SenderLike } from '../platform/auth';
-import { HOME_PROBE, isHomeHealth, MESSAGE_VERSION, validateMessage } from '../platform/messages';
+import {
+  HOME_PROBE,
+  isHomeHealth,
+  MESSAGE_VERSION,
+  validateMessage,
+  type NewHomeMessage,
+} from '../platform/messages';
 import { openShield } from '../platform/open-shield';
 import { dispatchDiagnosticUi, dispatchUi } from '../platform/popup-context';
 import { diagnosticCommand } from '../core/diagnostics';
 import { createBrowserStorageBackend } from '../platform/store';
 import { createStorageWriter } from '../platform/writer';
+
+type UiMessage = Extract<
+  NewHomeMessage,
+  {
+    type:
+      | 'getRemoved'
+      | 'unhide'
+      | 'getStats'
+      | 'updateSettings'
+      | 'getSettings'
+      | 'resetHidden'
+      | 'deleteAll';
+  }
+>;
+
+function isUiMessage(message: NewHomeMessage): message is UiMessage {
+  switch (message.type) {
+    case 'getRemoved':
+    case 'unhide':
+    case 'getStats':
+    case 'updateSettings':
+    case 'getSettings':
+    case 'resetHidden':
+    case 'deleteAll':
+      return true;
+    case 'getLoadSnapshot':
+    case 'served':
+    case 'impressions':
+    case 'suppressed':
+    case 'exempt':
+    case 'openShield':
+    case 'health':
+      return false;
+    default:
+      return assertNever(message);
+  }
+}
 
 async function notifyHome(
   notice: { type: 'storageFull' } | { type: 'restore'; videoId: string; epoch: number },
@@ -111,16 +155,9 @@ export default defineBackground(() => {
     }
 
     const message = validated.message;
-    const response =
-      message.type === 'getRemoved' ||
-      message.type === 'unhide' ||
-      message.type === 'getStats' ||
-      message.type === 'updateSettings' ||
-      message.type === 'getSettings' ||
-      message.type === 'resetHidden' ||
-      message.type === 'deleteAll'
-        ? dispatchUi(writer, message)
-        : writer.dispatch(message, auth.tabId);
+    const response = isUiMessage(message)
+      ? dispatchUi(writer, message)
+      : writer.dispatch(message, auth.tabId);
     void response
       .then((res) => sendResponse(res))
       .catch((err: unknown) => {
