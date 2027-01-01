@@ -12,7 +12,7 @@
       <header>
         <h1><span class="mark" aria-hidden="true"></span>NewHome <span>Settings</span></h1>
         <p id="status" role="status">Loading settings…</p>
-        <button id="retry" hidden>Refresh settings</button>
+        <button id="retry" type="button" hidden>Refresh settings</button>
       </header>
       <fieldset id="controls" disabled hidden aria-label="NewHome settings">
         <p id="full" role="alert" hidden>
@@ -101,8 +101,8 @@
             pass counts. Deleting history keeps your settings and turns off logging.
           </p>
           <div class="actions">
-            <button id="resetHidden">Reset hidden videos</button>
-            <button id="deleteAll" class="danger">Delete all data</button>
+            <button id="resetHidden" type="button">Reset hidden videos</button>
+            <button id="deleteAll" type="button" class="danger">Delete all data</button>
           </div>
         </section>
         <section aria-labelledby="diagnostics-heading">
@@ -115,9 +115,9 @@
             account details are recorded. Nothing is uploaded.
           </p>
           <div class="actions">
-            <button id="copy">Copy JSON log</button>
-            <button id="download">Download .json</button>
-            <button id="clear" class="danger">Clear logs</button>
+            <button id="copy" type="button">Copy JSON log</button>
+            <button id="download" type="button">Download .json</button>
+            <button id="clear" type="button" class="danger">Clear logs</button>
           </div>
           <p id="log-status" role="status"></p>
         </section>
@@ -126,7 +126,8 @@
         <h2 id="title"></h2>
         <p id="consequence"></p>
         <div class="actions">
-          <button id="cancel" autofocus>Cancel</button><button id="confirm" class="danger"></button>
+          <button id="cancel" type="button" autofocus>Cancel</button
+          ><button id="confirm" type="button" class="danger"></button>
         </div>
       </dialog>
     </main>
