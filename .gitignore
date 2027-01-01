@@ -6,5 +6,12 @@ node_modules/
 coverage/
 /test-results/
 /playwright-report/
+
+# Local notes & environment files
+Idea.md
+.env
+.env.*
+!.env.example
+
 .ai-harness/
 
