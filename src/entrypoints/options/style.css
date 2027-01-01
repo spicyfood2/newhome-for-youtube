@@ -188,6 +188,10 @@ select,
   background: var(--paper);
   color: var(--ink);
 }
+select option {
+  background-color: var(--paper);
+  color: var(--ink);
+}
 #amount {
   min-width: 4em;
   width: 6em;
@@ -244,6 +248,7 @@ dialog {
   max-width: min(24rem, 75vw);
   border-radius: 14px;
   border: 1px solid var(--line);
+  overscroll-behavior: contain;
 }
 dialog::backdrop {
   background: var(--backdrop);
